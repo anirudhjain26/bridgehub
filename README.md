@@ -1,155 +1,137 @@
-# BridgeHub 🃏
 
-A comprehensive bridge game management application for tracking games, scoring, and analytics.
+# BridgeHub
 
-## 🚀 **Live Demo**
+BridgeHub is a full-stack web application for managing bridge card games, scoring, and analytics. It is designed for bridge players, clubs, and tournament organizers to efficiently track games, submit results, and analyze performance.
 
-- **Frontend**: [https://bridgehub.vercel.app](https://bridgehub.vercel.app)
-- **Backend API**: [https://bridgehub-api.railway.app](https://bridgehub-api.railway.app)
-- **API Documentation**: [https://bridgehub-api.railway.app/docs](https://bridgehub-api.railway.app/docs)
+## Screenshots
 
-## ✨ **Features**
+Below are some representative screenshots of the application:
 
-- **🎮 Game Management**: Create and manage bridge games
-- **📊 Scoring**: Automatic matchpoint and IMP calculations
-- **📈 Analytics**: Advanced performance insights and trends
-- **👥 User Management**: Registration, authentication, and profiles
-- **📱 Responsive Design**: Works on desktop and mobile
-- **🔗 Sharing**: Share games with public links
-- **📋 Real-time Updates**: Live scoring and updates
+![Login Page](/docs/images/login.png)
+![Games List](/docs/images/games.png)
+![Public Game View](/docs/images/public-view.png)
+![Advanced Analytics](/docs/images/adv-analytics.png)
 
-## 🛠️ **Tech Stack**
+## Features
 
-### **Frontend**
-- **Framework**: Next.js 14 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **State Management**: React Context
-- **HTTP Client**: Axios
-- **Forms**: React Hook Form
-- **Notifications**: React Hot Toast
+- Game management: Create, view, and manage bridge games
+- Scoring: Automatic matchpoint and IMP calculations
+- Analytics: Performance insights and trends
+- User management: Registration, authentication, and profiles
+- Responsive design: Works on desktop and mobile
+- Real-time updates: Live scoring and analytics
+- Public sharing: Share games with public links
 
-### **Backend**
-- **Framework**: FastAPI
-- **Language**: Python 3.11
-- **Database**: PostgreSQL
-- **ORM**: SQLAlchemy
-- **Authentication**: JWT
-- **Migrations**: Alembic
-- **Real-time**: WebSockets
+## Use Case
 
-## 🚀 **Quick Start**
+BridgeHub is intended for:
+- Bridge players who want to track their games and performance
+- Clubs and tournament organizers who need a digital solution for game management
+- Users interested in advanced analytics and historical trends
 
-### **Prerequisites**
-- Node.js 18+ and npm
-- Python 3.11+
-- PostgreSQL database
+## Technical Details
 
-### **Local Development**
+BridgeHub is built with a modern tech stack:
 
-1. **Clone Repository**
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/bridgehub.git
-   cd bridgehub
-   ```
+### Frontend
+- Next.js 14 (App Router)
+- TypeScript
+- Tailwind CSS
+- React Context for state management
+- Axios for HTTP requests
+- React Hook Form for forms
+- React Hot Toast for notifications
 
-2. **Backend Setup**
-   ```bash
-   cd backend
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   pip install -r requirements.txt
-   
-   # Set up environment variables
-   cp env.example .env
-   # Edit .env with your database URL and secret key
-   
-   # Run migrations
-   alembic upgrade head
-   
-   # Start backend
-   uvicorn main:app --reload
-   ```
+### Backend
+- FastAPI (Python 3.11)
+- PostgreSQL
+- SQLAlchemy ORM
+- JWT authentication
+- Alembic for migrations
+- WebSockets for real-time updates
 
-3. **Frontend Setup**
-   ```bash
-   cd frontend
-   npm install
-   
-   # Set up environment variables
-   cp env.example .env.local
-   # Edit .env.local with your backend URL
-   
-   # Start frontend
-   npm run dev
-   ```
+## API Endpoints
 
-4. **Access Application**
-   - Frontend: http://localhost:3000
-   - Backend API: http://localhost:8000
-   - API Docs: http://localhost:8000/docs
-
-## 🚀 **Deployment**
-
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions.
-
-### **Quick Deploy**
-1. **Backend**: Deploy to [Railway](https://railway.app) or [Render](https://render.com)
-2. **Frontend**: Deploy to [Vercel](https://vercel.com)
-3. **Database**: Use [Neon](https://neon.tech) or [PlanetScale](https://planetscale.com)
-
-## 📚 **Documentation**
-
-- [Project Summary](./PROJECT_SUMMARY.md) - Detailed project overview
-- [Setup Guide](./SETUP.md) - Development environment setup
-- [Deployment Guide](./DEPLOYMENT.md) - Production deployment
-- [Future Work](./FUTURE_WORK.md) - Feature roadmap and ideas
-
-## 🎯 **Usage**
-
-1. **Register/Login**: Create an account or sign in
-2. **Create Game**: Start a new bridge game
-3. **Add Boards**: Create hands for the game
-4. **Submit Results**: Enter scores for each board
-5. **View Analytics**: Analyze performance and trends
-6. **Share Games**: Generate public links to share results
-
-## 🔧 **API Endpoints**
-
-### **Authentication**
+### Authentication
 - `POST /register` - User registration
 - `POST /login` - User authentication
 - `GET /me` - Get current user
 
-### **Games**
+### Games
 - `GET /games` - List user's games
 - `POST /games` - Create new game
 - `GET /games/{id}` - Get game details
 - `DELETE /games/{id}` - Delete game
 
-### **Analytics**
+### Analytics
 - `GET /games/{id}/analytics` - Basic game analytics
 - `GET /games/{id}/analytics/advanced` - Advanced analytics
 - `GET /games/{id}/export/csv` - Export results to CSV
 
-## 🤝 **Contributing**
+## Project Structure
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+```
+bridgehub/
+├── backend/                 # FastAPI backend
+│   ├── main.py             # Main application
+│   ├── models.py           # Database models
+│   ├── schemas.py          # Pydantic schemas
+│   ├── auth.py             # Authentication logic
+│   ├── scoring.py          # Bridge scoring engine
+│   ├── database.py         # Database connection
+│   └── requirements.txt    # Python dependencies
+├── frontend/               # Next.js frontend
+│   ├── app/                # App router pages
+│   ├── contexts/           # React contexts
+│   ├── lib/                # Utility functions
+│   └── package.json        # Node.js dependencies
+├── start.sh                # Startup script
+├── README.md               # Project overview
+├── SETUP.md                # Setup instructions
+└── PROJECT_SUMMARY.md      # Project summary
+```
 
-## 📄 **License**
+## Setup / Quick Start
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+### Prerequisites
+- Node.js 18+ and npm
+- Python 3.11+
+- PostgreSQL database
 
-## 🙏 **Acknowledgments**
+### Local Development
 
-- Bridge scoring rules and conventions
-- FastAPI and Next.js communities
-- All contributors and testers
+1. Clone the repository
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/bridgehub.git
+   cd bridgehub
+   ```
 
----
+2. Run the startup script (recommended)
+   ```bash
+   ./start.sh
+   ```
 
-**Built with ❤️ for the bridge community**
+   This will:
+   - Check PostgreSQL status
+   - Create the database
+   - Set up Python virtual environment
+   - Install dependencies
+   - Start backend and frontend services
+
+3. Access the application
+   - Frontend: http://localhost:3000
+   - Backend API: http://localhost:8000
+   - API Docs: http://localhost:8000/docs
+
+For manual setup or troubleshooting, see [SETUP.md](./SETUP.md).
+
+## Documentation
+
+- [Project Summary](./PROJECT_SUMMARY.md)
+- [Setup Guide](./SETUP.md)
+- [Deployment Guide](./DEPLOYMENT.md)
+- [Future Work](./FUTURE_WORK.md)
+
+## License
+
+MIT License. See [LICENSE](LICENSE) for details.
